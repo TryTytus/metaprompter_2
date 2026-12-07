@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.zip
+chat_output/

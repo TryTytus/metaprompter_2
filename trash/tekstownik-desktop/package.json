@@ -1,0 +1,19 @@
+{
+  "name": "tekstownik-desktop",
+  "productName": "Tekstownik",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "engines": { "node": "^22.12.0 || >=24.0.0" },
+  "scripts": {
+    "build": "vite build --base ./",
+    "start": "npm run build && npm exec --yes --package=electron@45.6.1 -- electron ."
+  },
+  "dependencies": {
+    "jose": "6.2.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": { "vite": "7.3.6" }
+}

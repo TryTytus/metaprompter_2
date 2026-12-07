@@ -1,0 +1,30 @@
+{
+  "name": "metaprompter",
+  "productName": "MetaPrompter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build --base ./",
+    "start": "npm run build && node launch.cjs",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@heroui/react": "^2.8.5",
+    "@tailwindcss/vite": "^4.1.17",
+    "framer-motion": "^11.18.2",
+    "jose": "6.2.2",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tailwindcss": "^4.1.17"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "4.7.0",
+    "electron": "45.6.1",
+    "vite": "6.4.6"
+  }
+}

@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@plugin './hero.js';
+@source '../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+
+html { color-scheme: dark; }
+body { font-size: 14px; }
+h1 { font-size: 18px; font-weight: 600; }
+h2 { font-size: 14px; font-weight: 600; }
+
+.app-header {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid hsl(var(--heroui-divider));
+}
+.brand, .account-muted, .account-pill, .dashboard-actions, .icon-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand { font-weight: 600; }
+.brand-mark { display: flex; }
+
+.setup-main { display: grid; gap: 12px; max-width: 860px; margin: auto; padding: 16px; }
+.setup-form { display: grid; gap: 12px; }
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 8px; }
+.run-options { display: flex; align-items: end; gap: 12px; }
+.run-options > :last-child:not(:only-child) { max-width: 128px; }
+.properties-list { display: grid; gap: 8px; }
+.property-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 8px; }
+.card-title-row, .launch-bar, .pane-heading, .editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.launch-bar, .empty-properties, .account-muted, .run-metrics, .run-overview p,
+.job-main small, .trace-empty, .editor-empty, .file-list p {
+  color: hsl(var(--heroui-default-500));
+}
+
+.dashboard-main { display: grid; gap: 12px; padding: 16px; }
+.run-overview { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+.run-overview > :last-child { grid-column: 1 / -1; }
+.run-overview p, .modal-path { font-family: var(--font-mono); overflow-wrap: anywhere; }
+.run-metrics { display: flex; flex-wrap: wrap; gap: 10px; }
+.run-state, .pane-kicker, .details-heading span { font-size: 11px; color: hsl(var(--heroui-default-500)); }
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  min-height: 360px;
+  border: 1px solid hsl(var(--heroui-divider));
+  border-radius: var(--heroui-radius-medium);
+}
+.queue-pane { min-width: 0; border-right: 1px solid hsl(var(--heroui-divider)); }
+.pane-heading, .editor-toolbar { padding: 8px 12px; border-bottom: 1px solid hsl(var(--heroui-divider)); }
+.pane-heading > div:first-child, .job-main { display: grid; }
+.job-list { max-height: 65vh; overflow: auto; }
+.job-row {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) auto auto 16px;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  cursor: pointer;
+}
+.job-row:hover, .file-list button:hover { background: hsl(var(--heroui-default-100)); }
+.job-row.selected, .file-list button.selected { background: hsl(var(--heroui-default-200)); }
+.job-chevron { grid-column: -2; }
+.status-mark { display: grid; place-items: center; }
+.status-mark.done { color: hsl(var(--heroui-success)); }
+.status-mark.failed { color: hsl(var(--heroui-danger)); }
+.status-mark.queued { width: 7px; height: 7px; margin-inline: auto; border-radius: 50%; background: hsl(var(--heroui-default-500)); }
+
+.result-pane { min-width: 0; padding: 8px; }
+.trace-view, .plan-details { max-height: 65vh; overflow: auto; }
+.trace-view pre {
+  max-height: 340px;
+  overflow: auto;
+  margin-top: 8px;
+  padding: 8px;
+  background: hsl(var(--heroui-content2));
+  font: 13px/1.5 var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.step-title { display: flex; gap: 8px; }
+.plan-details [data-slot="content"] small { display: block; margin-top: 6px; }
+.agent-summary, .details-heading, .error-banner { margin-block: 8px; }
+.error-banner { color: hsl(var(--heroui-danger)); }
+
+.file-workspace { display: grid; grid-template-columns: minmax(120px, 30%) minmax(0, 1fr); min-height: 320px; }
+.file-list { overflow: auto; border-right: 1px solid hsl(var(--heroui-divider)); }
+.file-list button { display: flex; align-items: center; gap: 6px; width: 100%; padding: 6px 8px; text-align: left; }
+.file-list button svg { flex: none; }
+.file-list button span, .editor-toolbar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-list p { padding: 8px; }
+.editor-area { display: flex; min-width: 0; flex-direction: column; }
+.editor-area textarea { flex: 1; min-height: 260px; resize: vertical; padding: 8px; font-family: var(--font-mono); }
+.editor-empty { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; }
+.toast { position: fixed; right: 12px; bottom: 12px; z-index: 100; padding: 8px 12px; border-radius: var(--heroui-radius-medium); background: hsl(var(--heroui-content2)); }
+
+@media (max-width: 700px) {
+  .settings-grid { grid-template-columns: 1fr 1fr; }
+  .settings-grid > :last-child { grid-column: 1 / -1; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .queue-pane { border-right: 0; border-bottom: 1px solid hsl(var(--heroui-divider)); }
+  .job-list { max-height: 200px; }
+}
