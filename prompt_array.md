@@ -1,0 +1,7 @@
+QPushButton
+QLabel
+QLineEdit
+QComboBox
+QCheckBox
+QMessageBox
+QTextEdit
