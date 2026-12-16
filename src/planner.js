@@ -5,6 +5,10 @@ export function positiveInteger(value) {
   return Number.isSafeInteger(number) && number > 0 ? number : 0;
 }
 
+export function parseContextElements(text) {
+  return text.split(/\r\n?|\n/).map(line => line.trim().replace(/,$/, '').trimEnd()).filter(Boolean);
+}
+
 export function makeDefinition(config) {
   return {
     task: config.task.trim(),
@@ -130,17 +134,33 @@ export function exportData(definition, slots, steps, session) {
   };
 }
 
-export function executionPrompt(definition, session, steps, previousSummaries = []) {
-  const bundle = {
-    task: definition.task,
-    assignedSession: session,
-    steps,
-  };
+function executionResponseInstructions() {
   const responseShape = {
     summary: 'Krótkie podsumowanie wykonanej pracy',
     files: [
       { path: 'wynik.md', content: 'Pełna zawartość pliku' },
     ],
+  };
+  return [
+    `Zwróć wyłącznie poprawny JSON bez bloków Markdown. Format odpowiedzi:\n${JSON.stringify(responseShape, null, 2)}`,
+    'Ścieżki w polu files mają być względne, bez ../ i bez katalogu sesji. Możesz tworzyć wiele plików. Cała treść każdego pliku musi znaleźć się w content.',
+  ];
+}
+
+export function elementExecutionPrompt(task, label, element) {
+  return [
+    'Jesteś agentem wykonawczym. Zrealizuj wskazany element zgodnie z promptem głównym i zapisz wynik w plikach.',
+    `Prompt główny:\n${task}`,
+    `${label.trim() || 'Element do wykonania'}:\n${element}`,
+    ...executionResponseInstructions(),
+  ].join('\n\n');
+}
+
+export function executionPrompt(definition, session, steps, previousSummaries = []) {
+  const bundle = {
+    task: definition.task,
+    assignedSession: session,
+    steps,
   };
   return [
     'Jesteś agentem wykonawczym. Zrealizuj przydzielony fragment większego zadania, a nie tylko opisz, jak można go wykonać.',
@@ -150,7 +170,6 @@ export function executionPrompt(definition, session, steps, previousSummaries = 
       ? `Wyniki wcześniejszych sesji, które należy uwzględnić:\n${previousSummaries.map((summary, index) => `${index + 1}. ${summary}`).join('\n')}`
       : '',
     `Dane sesji:\n${JSON.stringify(bundle, null, 2)}`,
-    `Zwróć wyłącznie poprawny JSON bez bloków Markdown. Format odpowiedzi:\n${JSON.stringify(responseShape, null, 2)}`,
-    'Ścieżki w polu files mają być względne, bez ../ i bez katalogu sesji. Możesz tworzyć wiele plików. Cała treść każdego pliku musi znaleźć się w content.',
+    ...executionResponseInstructions(),
   ].filter(Boolean).join('\n\n');
 }

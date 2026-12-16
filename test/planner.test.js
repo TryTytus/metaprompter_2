@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createExample } from '../src/example.js';
 import {
-  executionPrompt, exportData, getSession, makeDefinition, mergeSteps, parseSession, planningBrief,
-  positiveInteger, sessionCount, validateConfig,
+  elementExecutionPrompt, executionPrompt, exportData, getSession, makeDefinition, mergeSteps,
+  parseContextElements, parseSession, planningBrief, positiveInteger, sessionCount, validateConfig,
 } from '../src/planner.js';
 
 const { config, plan } = createExample();
@@ -74,4 +74,23 @@ test('builds an execution prompt with assigned steps and prior context', () => {
   assert.match(prompt, /Pierwszy plik jest gotowy/);
   assert.match(prompt, /"files"/);
   assert.match(prompt, /"number": 10/);
+});
+
+test('parses context elements with both line separators and preserves commas within a line', () => {
+  assert.deepEqual(parseContextElements('  Pierwszy, opis szczegółowy,  \r\n\r\n Drugi\n,\n Trzeci\rCzwarty  '),
+    ['Pierwszy, opis szczegółowy', 'Drugi', 'Trzeci', 'Czwarty']);
+  assert.deepEqual(parseContextElements('  ,\n\n '), []);
+});
+
+test('builds each restricted prompt from shared instructions and its assigned element', () => {
+  const task = 'Przygotuj instrukcję dla początkujących.';
+  const elements = parseContextElements('PIERWSZY_ELEMENT,\nDRUGI_ELEMENT');
+  const prompts = elements.map(element => elementExecutionPrompt(task, '  Temat  ', element));
+  for (const [index, prompt] of prompts.entries()) {
+    assert.ok(prompt.includes(task));
+    assert.ok(prompt.includes(`Temat:\n${elements[index]}`));
+    assert.ok(!prompt.includes(elements[1 - index]));
+    assert.match(prompt, /"files"/);
+  }
+  assert.match(elementExecutionPrompt(task, ' ', elements[0]), /Element do wykonania:\nPIERWSZY_ELEMENT/);
 });

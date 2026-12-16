@@ -30,6 +30,17 @@ h2 { font-size: 14px; font-weight: 600; }
 .run-options { display: flex; align-items: end; gap: 12px; }
 .run-options > :last-child:not(:only-child) { max-width: 128px; }
 .properties-list { display: grid; gap: 8px; }
+.context-preview {
+  max-height: 192px;
+  overflow: auto;
+  border: 1px solid hsl(var(--heroui-divider));
+  border-radius: var(--heroui-radius-medium);
+}
+.context-preview table { width: 100%; text-align: left; }
+.context-preview th, .context-preview td { padding: 6px 10px; overflow-wrap: anywhere; }
+.context-preview thead th { position: sticky; top: 0; background: hsl(var(--heroui-content2)); }
+.context-preview tbody th { width: 1%; font-weight: 400; }
+.context-preview tbody tr + tr { border-top: 1px solid hsl(var(--heroui-divider)); }
 .property-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 8px; }
 .card-title-row, .launch-bar, .pane-heading, .editor-toolbar {
   display: flex;
@@ -70,6 +81,7 @@ h2 { font-size: 14px; font-weight: 600; }
 .job-row:hover, .file-list button:hover { background: hsl(var(--heroui-default-100)); }
 .job-row.selected, .file-list button.selected { background: hsl(var(--heroui-default-200)); }
 .job-chevron { grid-column: -2; }
+.job-main small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status-mark { display: grid; place-items: center; }
 .status-mark.done { color: hsl(var(--heroui-success)); }
 .status-mark.failed { color: hsl(var(--heroui-danger)); }
@@ -88,6 +100,7 @@ h2 { font-size: 14px; font-weight: 600; }
   overflow-wrap: anywhere;
 }
 .step-title { display: flex; gap: 8px; }
+.assigned-element { overflow-wrap: anywhere; }
 .plan-details [data-slot="content"] small { display: block; margin-top: 6px; }
 .agent-summary, .details-heading, .error-banner { margin-block: 8px; }
 .error-banner { color: hsl(var(--heroui-danger)); }
